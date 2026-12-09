@@ -6,7 +6,7 @@ teams: ["pirates", "tigers", "athletics", "rangers"]
 tags: ["immaculate-grid"]
 ---
 
-[Jason Grilli](https://www.baseball-reference.com/players/g/grillja01.shtml) played for 9 teams over 15 years.
+[Jason Grilli](https://www.baseball-reference.com/players/g/grillja01.shtml) on Baseball-Reference.
 
 <!--more-->
 
