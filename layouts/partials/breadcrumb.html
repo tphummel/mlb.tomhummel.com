@@ -1,10 +1,12 @@
+{{- /* root-relative links, so they stay on whatever host serves the page (previews) */ -}}
 <nav class="breadcrumb" aria-label="Breadcrumb">
-  {{ $url := replace .Permalink ( printf "%s" .Site.BaseURL) "" -}}
-  {{- $.Scratch.Add "breadcrumb-html" .Site.BaseURL -}}
-  <span><a href='{{ $.Scratch.Get "breadcrumb-html" }}'>home</a></span>
+  {{ $url := strings.TrimPrefix "/" .RelPermalink -}}
+  {{- $base := "/" | relURL -}}
+  {{- $.Scratch.Set "breadcrumb-html" $base -}}
+  <span><a href='{{ $base }}'>home</a></span>
   {{- range $index, $element := split $url "/" -}}
-    {{- $.Scratch.Add "breadcrumb-html" $element -}}
     {{- if ne $element "" }}
+      {{- $.Scratch.Add "breadcrumb-html" $element -}}
       <span> / <a href='{{ $.Scratch.Get "breadcrumb-html" }}'>{{ $element }}</a></span>
       {{- $.Scratch.Add "breadcrumb-html" "/" -}}
     {{- end -}}

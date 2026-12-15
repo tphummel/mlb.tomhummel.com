@@ -27,7 +27,7 @@
 </div>
 <div>
   {{ with  .OutputFormats.Get "csv" -}}
-    <a href="{{ .Permalink }}">{{ .Name }}</a>
+    <a href="{{ .RelPermalink }}">{{ .Name }}</a>
   {{- end }}
 </div>
 {{ end }}
